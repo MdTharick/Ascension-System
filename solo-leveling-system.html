@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCENSION SYSTEM V4.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#141428;--panel:#0d0d1f;
+  --border:#1e1e3f;--border2:#2a2a5a;
+  --accent:#6c63ff;--accent2:#ff6b6b;--accent3:#00d4aa;--accent4:#ffd700;
+  --text:#e8e8ff;--text2:#9090c0;--text3:#5050a0;
+  --glow:rgba(108,99,255,0.3);--glow2:rgba(0,212,170,0.2);
+  --red:#ff4757;--green:#2ed573;--yellow:#ffa502;--stat-bar:#1a1a3a;
+}
+[data-theme="light"]{
+  --bg:#f0f0ff;--bg2:#e8e8fa;--bg3:#ddddf5;--panel:#ffffff;
+  --border:#c0c0e8;--border2:#9090d0;
+  --accent:#5048d0;--accent2:#e05050;--accent3:#008f70;--accent4:#c09000;
+  --text:#1a1a4a;--text2:#4040a0;--text3:#8080c0;
+  --glow:rgba(80,72,208,0.15);--glow2:rgba(0,143,112,0.15);
+  --red:#d63040;--green:#1a8040;--yellow:#c07000;--stat-bar:#d0d0f0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:0.3;pointer-events:none;z-index:0;}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);}
+[data-theme="light"] .scanlines{opacity:0.3;}
+.theme-btn{position:fixed;top:16px;right:16px;z-index:1000;background:var(--panel);border:1px solid var(--border2);color:var(--text);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px var(--glow);transition:all 0.3s;}
+.theme-btn:hover{transform:scale(1.1);}
+.screen{display:none;min-height:100vh;position:relative;z-index:1;padding:20px;}
+.screen.active{display:flex;flex-direction:column;align-items:center;}
+
+/* ── INTRO ── */
+#intro{justify-content:center;text-align:center;gap:20px;}
+.logo-ring{width:120px;height:120px;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 40px var(--glow),inset 0 0 40px var(--glow);display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite;margin:0 auto;}
+.logo-ring .inner{width:90px;height:90px;border-radius:50%;border:1px solid var(--accent3);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:var(--accent);text-shadow:0 0 20px var(--accent);}
+@keyframes pulse{0%,100%{box-shadow:0 0 40px var(--glow),inset 0 0 40px var(--glow);}50%{box-shadow:0 0 70px var(--glow),0 0 30px var(--accent2),inset 0 0 40px var(--glow);}}
+.title-main{font-family:'Orbitron',sans-serif;font-size:clamp(28px,6vw,52px);font-weight:900;letter-spacing:6px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent3) 50%,var(--accent4) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.title-sub{font-family:'Share Tech Mono',monospace;font-size:clamp(11px,2vw,14px);color:var(--text2);letter-spacing:4px;}
+.version-tag{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent3);border:1px solid var(--accent3);padding:3px 10px;border-radius:2px;box-shadow:0 0 8px var(--glow2);}
+.intro-desc{max-width:500px;color:var(--text2);line-height:1.8;font-size:15px;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#8b84ff);color:#fff;border:none;padding:14px 40px;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;cursor:pointer;border-radius:4px;box-shadow:0 0 20px var(--glow);transition:all 0.3s;text-transform:uppercase;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 35px var(--glow);}
+.btn-secondary{background:transparent;color:var(--accent3);border:1px solid var(--accent3);padding:12px 30px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;cursor:pointer;border-radius:4px;transition:all 0.3s;text-transform:uppercase;}
+.btn-secondary:hover{background:var(--glow2);}
+
+/* ── SCAN ── */
+#scan{justify-content:flex-start;padding-top:60px;gap:0;}
+.scan-container{width:100%;max-width:760px;}
+.scan-header{text-align:center;margin-bottom:32px;}
+.scan-title{font-family:'Orbitron',sans-serif;font-size:clamp(18px,3vw,26px);font-weight:700;color:var(--accent);letter-spacing:4px;margin-bottom:6px;}
+.scan-sub{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text3);letter-spacing:2px;}
+.progress-bar-wrap{background:var(--stat-bar);border-radius:2px;height:4px;margin-bottom:32px;border:1px solid var(--border);}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:2px;transition:width 0.5s ease;}
+.step{display:none;}
+.step.active{display:block;animation:fadeSlide 0.4s ease;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.step-num{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent3);letter-spacing:2px;margin-bottom:6px;}
+.step-q{font-size:clamp(16px,2.5vw,20px);font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.4;}
+.step-hint{font-size:13px;color:var(--text3);margin-bottom:20px;font-family:'Share Tech Mono',monospace;}
+.form-input,.form-textarea,.form-select{width:100%;background:var(--bg2);border:1px solid var(--border2);color:var(--text);padding:12px 16px;font-family:'Rajdhani',sans-serif;font-size:16px;border-radius:4px;outline:none;transition:all 0.3s;}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow);}
+.form-textarea{min-height:90px;resize:vertical;}
+.option-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+.option-chip{background:var(--bg2);border:1px solid var(--border2);color:var(--text2);padding:10px 14px;border-radius:4px;cursor:pointer;font-size:13px;text-align:center;transition:all 0.2s;font-family:'Rajdhani',sans-serif;font-weight:500;}
+.option-chip:hover{border-color:var(--accent);color:var(--accent);}
+.option-chip.selected{background:var(--glow);border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px var(--glow);}
+.range-wrap{display:flex;align-items:center;gap:16px;}
+.range-wrap input[type=range]{flex:1;accent-color:var(--accent);}
+.range-val{font-family:'Share Tech Mono',monospace;font-size:18px;color:var(--accent);min-width:50px;text-align:right;}
+.step-nav{display:flex;gap:12px;margin-top:24px;justify-content:flex-end;}
+.btn-nav{background:var(--bg2);border:1px solid var(--border2);color:var(--text);padding:10px 24px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;cursor:pointer;border-radius:4px;transition:all 0.3s;text-transform:uppercase;}
+.btn-nav:hover{border-color:var(--accent);color:var(--accent);}
+.btn-nav.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-nav.primary:hover{background:#8b84ff;box-shadow:0 0 15px var(--glow);}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+[data-theme="light"] .panel{box-shadow:0 4px 20px rgba(80,72,208,0.08);}
+
+/* ── PROCESSING ── */
+#processing{justify-content:center;text-align:center;gap:20px;}
+.proc-ring{width:100px;height:100px;border-radius:50%;border:2px solid var(--border2);border-top-color:var(--accent);border-right-color:var(--accent3);animation:spin 1s linear infinite;margin:0 auto;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.proc-log{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--accent3);max-width:440px;line-height:2.2;text-align:left;}
+.proc-log .log-line{opacity:0;animation:fadeIn 0.3s forwards;}
+@keyframes fadeIn{to{opacity:1;}}
+
+/* ── DASHBOARD ── */
+#dashboard{justify-content:flex-start;padding-top:20px;gap:20px;align-items:stretch;}
+.dash-grid{width:100%;max-width:1200px;display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start;}
+
+/* Desktop: status window sticky */
+.status-window{position:sticky;top:20px;}
+
+/* ── MOBILE: stack status BELOW main content ── */
+@media(max-width:860px){
+  .dash-grid{grid-template-columns:1fr;display:flex;flex-direction:column;}
+  .status-window{position:static;order:2;}  /* push status below quests on mobile */
+  .main-area{order:1;}
+}
+
+.sw-header{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;color:var(--accent);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.sw-rank{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:900;color:var(--accent4);text-shadow:0 0 15px rgba(255,215,0,0.5);margin-bottom:4px;}
+.sw-name{font-size:18px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.sw-level{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text2);}
+.xp-bar-wrap{margin:12px 0;background:var(--stat-bar);border-radius:2px;height:6px;}
+.xp-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:2px;transition:width 0.5s;}
+.xp-label{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:4px;display:flex;justify-content:space-between;}
+.stats-grid{display:grid;gap:8px;margin-top:16px;}
+.stat-row{display:flex;align-items:center;gap:8px;}
+.stat-name{font-size:11px;color:var(--text3);width:90px;font-weight:600;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;}
+.stat-bar-wrap{flex:1;background:var(--stat-bar);height:5px;border-radius:2px;}
+.stat-bar-fill{height:100%;border-radius:2px;transition:width 0.5s;}
+.stat-val{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text);width:28px;text-align:right;}
+.meta-row{display:flex;gap:8px;margin-top:10px;}
+.meta-chip{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:8px;text-align:center;}
+.meta-chip .v{font-family:'Share Tech Mono',monospace;font-size:14px;color:var(--green);}
+.meta-chip .l{font-size:10px;color:var(--text3);margin-top:2px;}
+.section-hdr{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-hdr::after{content:'';flex:1;height:1px;background:var(--border);}
+.main-area{display:flex;flex-direction:column;gap:16px;}
+
+/* ── QUESTS ── */
+.quest-list{display:flex;flex-direction:column;gap:10px;}
+.quest-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:16px;display:flex;align-items:flex-start;gap:14px;transition:all 0.3s;position:relative;overflow:hidden;}
+.quest-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);}
+.quest-card.mandatory::before{background:var(--accent2);}
+.quest-card.side::before{background:var(--accent3);}
+.quest-card.challenge::before{background:var(--accent4);}
+.quest-card.boss::before{background:var(--red);width:4px;}
+.quest-card:hover{border-color:var(--border2);}
+.quest-card.done{opacity:0.55;}
+.quest-card.done .quest-title{text-decoration:line-through;}
+.quest-check{width:22px;height:22px;border-radius:4px;border:2px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;}
+.quest-card.done .quest-check{background:var(--accent3);border-color:var(--accent3);color:#fff;}
+.quest-body{flex:1;min-width:0;}
+.quest-type-badge{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:2px 6px;border-radius:2px;display:inline-block;margin-bottom:5px;}
+.badge-mandatory{background:rgba(255,107,107,0.15);color:var(--accent2);}
+.badge-side{background:rgba(0,212,170,0.15);color:var(--accent3);}
+.badge-challenge{background:rgba(255,215,0,0.15);color:var(--accent4);}
+.badge-boss{background:rgba(255,71,87,0.2);color:var(--red);}
+.quest-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.quest-desc{font-size:12px;color:var(--text2);line-height:1.6;}
+.quest-meta{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap;}
+.xp-pill{font-family:'Share Tech Mono',monospace;font-size:10px;background:rgba(108,99,255,0.15);color:var(--accent);padding:2px 8px;border-radius:2px;}
+.diff-pill{font-size:10px;color:var(--text3);border:1px solid var(--border);padding:2px 8px;border-radius:2px;}
+.quest-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}
+.quest-complete-btn{background:var(--bg2);border:1px solid var(--border2);color:var(--text2);padding:6px 12px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;cursor:pointer;border-radius:3px;transition:all 0.2s;white-space:nowrap;letter-spacing:1px;text-transform:uppercase;}
+.quest-complete-btn:hover{border-color:var(--accent3);color:var(--accent3);}
+.evidence-form{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:16px;margin-top:10px;display:none;}
+.evidence-form.open{display:block;animation:fadeSlide 0.25s ease;}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;background:var(--bg2);padding:4px;border-radius:6px;margin-bottom:16px;flex-wrap:wrap;}
+.tab{flex:1;min-width:70px;padding:9px 10px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border-radius:4px;color:var(--text2);transition:all 0.2s;letter-spacing:1px;}
+.tab.active{background:var(--accent);color:#fff;box-shadow:0 2px 10px var(--glow);}
+.tab-content{display:none;}
+.tab-content.active{display:block;animation:fadeSlide 0.3s ease;}
+
+/* ── ACHIEVEMENTS ── */
+.achieve-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+.achieve-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px;text-align:center;transition:all 0.3s;}
+.achieve-card.unlocked{border-color:var(--accent4);box-shadow:0 0 12px rgba(255,215,0,0.15);}
+.achieve-icon{font-size:28px;margin-bottom:8px;}
+.achieve-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.achieve-desc{font-size:10px;color:var(--text3);}
+.achieve-locked{opacity:0.3;filter:grayscale(1);}
+
+/* ── ROADMAP ── */
+.roadmap{display:flex;flex-direction:column;gap:0;}
+.week-block{display:flex;gap:16px;padding:16px 0;border-left:2px solid var(--border2);margin-left:16px;padding-left:20px;position:relative;}
+.week-block::before{content:'';position:absolute;left:-6px;top:22px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);}
+.week-label{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:var(--accent);width:70px;flex-shrink:0;padding-top:2px;}
+.week-content{flex:1;}
+.week-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.week-tasks{display:flex;flex-direction:column;gap:4px;}
+.week-task{font-size:13px;color:var(--text2);padding-left:12px;position:relative;}
+.week-task::before{content:'▸';position:absolute;left:0;color:var(--accent3);}
+
+/* ── MODALS & TOASTS ── */
+.toast{position:fixed;bottom:24px;right:16px;z-index:2000;background:var(--panel);border:1px solid var(--accent);padding:12px 18px;border-radius:6px;box-shadow:0 0 20px var(--glow);font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text);max-width:300px;animation:slideUp 0.3s ease,fadeOut 0.4s 3.6s forwards;}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes fadeOut{to{opacity:0;transform:translateY(10px);}}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:3000;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.active{display:flex;}
+.modal{background:var(--bg2);border:2px solid var(--accent4);border-radius:10px;padding:36px;text-align:center;max-width:400px;width:100%;box-shadow:0 0 60px rgba(255,215,0,0.3);animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes popIn{from{transform:scale(0.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-title{font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:var(--accent4);margin-bottom:8px;}
+
+/* ── NAV ── */
+.dash-nav{width:100%;max-width:1200px;display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px;}
+.dash-logo{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;color:var(--accent);letter-spacing:3px;}
+.dash-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.gen-btn{background:linear-gradient(135deg,var(--accent3),#00b8a9);color:#fff;border:none;padding:10px 20px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;cursor:pointer;border-radius:4px;box-shadow:0 0 15px var(--glow2);transition:all 0.3s;}
+.gen-btn:hover{transform:translateY(-1px);box-shadow:0 0 25px var(--glow2);}
+.gen-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.spin-sm{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-right:6px;}
+
+/* ── DAILY TRACKER BAR ── */
+.daily-bar{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:14px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.daily-label{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--text3);}
+.daily-prog{flex:1;min-width:120px;background:var(--stat-bar);height:8px;border-radius:4px;}
+.daily-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent4));border-radius:4px;transition:width 0.5s;}
+.daily-count{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--accent4);}
+.timer-box{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--red);}
+
+/* ── PENALTY BANNER ── */
+.penalty-banner{background:rgba(255,71,87,0.1);border:1px solid var(--red);border-radius:6px;padding:12px 16px;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--red);display:none;}
+.penalty-banner.show{display:block;}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+@media(max-width:520px){
+  .option-grid{grid-template-columns:1fr 1fr;}
+  .achieve-grid{grid-template-columns:1fr 1fr;}
+  .tabs .tab{font-size:11px;padding:8px 6px;min-width:60px;}
+  .quest-card{flex-wrap:wrap;}
+  .quest-actions{flex-direction:row;width:100%;}
+  .daily-bar{flex-direction:column;align-items:flex-start;gap:8px;}
+}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
+
+<!-- INTRO -->
+<div class="screen active" id="intro">
+  <div class="logo-ring"><div class="inner">AS</div></div>
+  <div class="title-main">ASCENSION SYSTEM</div>
+  <div class="title-sub">REAL LIFE RPG PROGRESSION FRAMEWORK</div>
+  <div class="version-tag">V4.0 — AI POWERED</div>
+  <p class="intro-desc">Transform yourself into the highest-performing version of you. No fake praise. No fantasy. Only measurable growth, accountability, and real progression.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+    <button class="btn-primary" onclick="startScan()">INITIALIZE SYSTEM</button>
+    <button class="btn-secondary" onclick="loadExisting()">LOAD SAVE</button>
+  </div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text3);">AI-powered quest generation · Real accountability · Dynamic adaptation</div>
+</div>
+
+<!-- SCAN -->
+<div class="screen" id="scan">
+  <div class="scan-container">
+    <div class="scan-header">
+      <div class="scan-title">SYSTEM SCAN</div>
+      <div class="scan-sub">INITIALIZING PLAYER PROFILE — COMPLETE ALL FIELDS</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="scanProgress" style="width:6%"></div>
+    </div>
+    <div class="panel" id="scanPanel"></div>
+  </div>
+</div>
+
+<!-- PROCESSING -->
+<div class="screen" id="processing">
+  <div class="proc-ring"></div>
+  <div class="title-main" style="font-size:28px;">ANALYZING PROFILE</div>
+  <div class="proc-log" id="procLog"></div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="screen" id="dashboard">
+  <div class="dash-nav">
+    <div class="dash-logo">⬡ ASCENSION</div>
+    <div class="dash-actions">
+      <button class="gen-btn" id="regenBtn" onclick="regenerateQuests()">✦ NEW QUESTS</button>
+      <button class="btn-secondary" style="font-size:10px;padding:8px 16px;" onclick="resetSystem()">RESET</button>
+    </div>
+  </div>
+
+  <div class="dash-grid" style="width:100%;max-width:1200px;">
+    <!-- STATUS WINDOW (mobile: shows below main) -->
+    <div class="status-window">
+      <div class="panel">
+        <div class="sw-header"><span>STATUS WINDOW</span></div>
+        <div class="sw-rank" id="swRank">E RANK</div>
+        <div class="sw-name" id="swName">—</div>
+        <div class="sw-level" id="swLevel">LEVEL 1 · 0 XP</div>
+        <div class="xp-label"><span>XP Progress</span><span id="xpFrac">0/100</span></div>
+        <div class="xp-bar-wrap"><div class="xp-bar" id="xpBar" style="width:0%"></div></div>
+        <div class="meta-row">
+          <div class="meta-chip"><div class="v" id="spVal">0</div><div class="l">Stat Pts</div></div>
+          <div class="meta-chip"><div class="v" id="streakVal">0</div><div class="l">🔥 Streak</div></div>
+          <div class="meta-chip"><div class="v" id="penaltyVal" style="color:var(--red)">0</div><div class="l">Penalties</div></div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="section-hdr">Allocate Points</div>
+          <div id="allocArea" style="display:none;">
+            <select class="form-select" id="allocStat" style="margin-bottom:8px;font-size:14px;padding:8px;"></select>
+            <button class="btn-primary" style="width:100%;font-size:11px;padding:10px;" onclick="allocateStat()">+ ALLOCATE POINT</button>
+          </div>
+          <div id="noAllocMsg" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text3);text-align:center;">Complete daily quests to earn stat points</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+      <!-- Daily tracker -->
+      <div class="daily-bar" id="dailyBar">
+        <div class="daily-label">DAILY PROGRESS</div>
+        <div class="daily-prog"><div class="daily-prog-fill" id="dailyFill" style="width:0%"></div></div>
+        <div class="daily-count" id="dailyCount">0/0 mandatory</div>
+        <div class="timer-box" id="timerBox"></div>
+      </div>
+      <div class="penalty-banner" id="penaltyBanner"></div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('quests')">QUESTS</div>
+        <div class="tab" onclick="switchTab('roadmap')">ROADMAP</div>
+        <div class="tab" onclick="switchTab('achievements')">BADGES</div>
+        <div class="tab" onclick="switchTab('review')">REVIEW</div>
+      </div>
+
+      <div class="tab-content active" id="tab-quests">
+        <div class="section-hdr">Mandatory Quests</div>
+        <div class="quest-list" id="mandatoryList"></div>
+        <div class="section-hdr" style="margin-top:20px;">Side Quests</div>
+        <div class="quest-list" id="sideList"></div>
+        <div class="section-hdr" style="margin-top:20px;">Challenge &amp; Boss</div>
+        <div class="quest-list" id="bossList"></div>
+      </div>
+
+      <div class="tab-content" id="tab-roadmap">
+        <div class="panel">
+          <div class="section-hdr">30-Day Progression Roadmap</div>
+          <div class="roadmap" id="roadmapContent"></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-achievements">
+        <div class="achieve-grid" id="achieveGrid"></div>
+      </div>
+
+      <div class="tab-content" id="tab-review">
+        <div class="panel" id="reviewContent">
+          <div class="section-hdr">Weekly Review</div>
+          <div id="reviewBody" style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text3);text-align:center;padding:30px 0;">Complete 7 days to generate your first review.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEVEL UP MODAL -->
+<div class="modal-overlay" id="levelUpModal">
+  <div class="modal">
+    <div style="font-size:48px;">⚡</div>
+    <div class="modal-title">LEVEL UP!</div>
+    <div id="levelUpText" style="color:var(--text2);margin:10px 0 20px;font-size:15px;"></div>
+    <button class="btn-primary" onclick="document.getElementById('levelUpModal').classList.remove('active')">CONTINUE</button>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// FALLBACK QUEST BANK  (used when running locally / AI fails)
+// ════════════════════════════════════════════════════════
+const QUEST_BANK = {
+  Fitness:[
+    {title:'Morning Workout',desc:'Complete 25 push-ups, 25 squats, 10 pull-ups.',xp:25,difficulty:'Medium'},
+    {title:'30-Min Cardio',desc:'Run, cycle, or jump rope continuously for 30 minutes.',xp:25,difficulty:'Medium'},
+    {title:'Core Crusher',desc:'3 sets of planks (60s), leg raises (15), crunches (20).',xp:25,difficulty:'Medium'},
+    {title:'Flexibility Session',desc:'20-minute full-body stretch targeting tight muscle groups.',xp:10,difficulty:'Easy'},
+    {title:'10,000 Steps',desc:'Hit 10,000 steps throughout the day.',xp:25,difficulty:'Medium'},
+    {title:'HIIT Protocol',desc:'4 rounds: 40s on / 20s off — burpees, mountain climbers, jump squats.',xp:50,difficulty:'Hard'},
+    {title:'Upper Body Blast',desc:'Bench/push-up 4x12, rows 4x10, shoulder press 3x12.',xp:25,difficulty:'Medium'},
+    {title:'Stair Challenge',desc:'Climb 20 flights of stairs throughout the day.',xp:10,difficulty:'Easy'},
+  ],
+  Health:[
+    {title:'Hydration Protocol',desc:'Drink at least 2.5L of water today. Track each glass.',xp:10,difficulty:'Easy'},
+    {title:'Clean Eating Day',desc:'Zero processed food. Whole meals only. Track macros.',xp:25,difficulty:'Medium'},
+    {title:'Sleep Optimization',desc:'In bed by 10:30 PM. No screens 30 min before sleep.',xp:10,difficulty:'Easy'},
+    {title:'Meal Prep',desc:'Prepare 3 healthy meals in advance for tomorrow.',xp:25,difficulty:'Medium'},
+    {title:'Eliminate Sugar',desc:'No added sugar for the entire day.',xp:25,difficulty:'Medium'},
+    {title:'Posture Check',desc:'Set hourly reminders to correct posture. Log each check.',xp:10,difficulty:'Easy'},
+  ],
+  Learning:[
+    {title:'Deep Reading',desc:'Read 30 focused minutes in a non-fiction or skill book.',xp:10,difficulty:'Easy'},
+    {title:'Skill Drill',desc:'Practice your primary skill for 45 focused minutes.',xp:25,difficulty:'Medium'},
+    {title:'Online Course Module',desc:'Complete one full module of an online course.',xp:25,difficulty:'Medium'},
+    {title:'Summary Notes',desc:'Write a 1-page summary of what you studied today.',xp:10,difficulty:'Easy'},
+    {title:'Teach-Back Method',desc:'Explain today\'s learning topic to someone (or record yourself).',xp:25,difficulty:'Medium'},
+    {title:'Research Deep Dive',desc:'Spend 1 hour researching a topic in your target field.',xp:25,difficulty:'Medium'},
+  ],
+  Career:[
+    {title:'Deep Work Block',desc:'2 hours of uninterrupted work on your most important project. Phone off.',xp:25,difficulty:'Medium'},
+    {title:'Portfolio Update',desc:'Add or improve one item in your portfolio/resume.',xp:25,difficulty:'Medium'},
+    {title:'Skill Application',desc:'Apply a recently learned skill in a real work scenario.',xp:25,difficulty:'Medium'},
+    {title:'Weekly Priority Planning',desc:'Write your 3 most important career tasks for the week.',xp:10,difficulty:'Easy'},
+    {title:'Feedback Request',desc:'Ask a mentor or peer for honest feedback on your work.',xp:25,difficulty:'Medium'},
+  ],
+  Discipline:[
+    {title:'Morning Protocol',desc:'Wake up within 5 minutes of alarm. No snooze. Log time.',xp:10,difficulty:'Easy'},
+    {title:'No-Distraction Hour',desc:'1 hour with all notifications off. Single task only.',xp:25,difficulty:'Medium'},
+    {title:'Cold Shower',desc:'Finish your shower with 60 seconds of cold water.',xp:10,difficulty:'Easy'},
+    {title:'Evening Reflection',desc:'Write 3 wins, 1 failure, and 1 lesson from today.',xp:10,difficulty:'Easy'},
+    {title:'Conquer the Avoided Task',desc:'Do the one thing you have been putting off. At least 45 minutes.',xp:50,difficulty:'Hard'},
+    {title:'Digital Detox Hour',desc:'No social media, no entertainment for 1 hour.',xp:10,difficulty:'Easy'},
+  ],
+  Wealth:[
+    {title:'Expense Audit',desc:'Review last 7 days of spending. Identify 1 cut.',xp:10,difficulty:'Easy'},
+    {title:'Income Idea Session',desc:'Write 5 actionable ideas to increase your income this month.',xp:25,difficulty:'Medium'},
+    {title:'Savings Transfer',desc:'Move any amount into savings/investment today.',xp:10,difficulty:'Easy'},
+    {title:'Skill Monetization Research',desc:'Research 3 ways to monetize your primary skill.',xp:25,difficulty:'Medium'},
+    {title:'Budget Review',desc:'Update your monthly budget with actual vs planned.',xp:25,difficulty:'Medium'},
+  ],
+  Social:[
+    {title:'Meaningful Outreach',desc:'Send a genuine message to a mentor, peer, or potential connection.',xp:10,difficulty:'Easy'},
+    {title:'Network Event',desc:'Attend an online or in-person industry event.',xp:50,difficulty:'Hard'},
+    {title:'Relationship Investment',desc:'Have a 30-minute focused conversation with someone important.',xp:25,difficulty:'Medium'},
+    {title:'LinkedIn/Profile Update',desc:'Post or engage meaningfully on a professional platform.',xp:10,difficulty:'Easy'},
+  ],
+  Mindset:[
+    {title:'Meditation',desc:'10 minutes of focused breathing or guided meditation.',xp:10,difficulty:'Easy'},
+    {title:'Gratitude Log',desc:'Write 5 specific things you are grateful for. No repeats.',xp:5,difficulty:'Tiny'},
+    {title:'Visualization',desc:'Spend 10 minutes clearly visualizing your goal achieved.',xp:10,difficulty:'Easy'},
+    {title:'Affirmation Practice',desc:'Write and say aloud 5 identity-based affirmations.',xp:5,difficulty:'Tiny'},
+  ]
+};
+
+function buildFallbackQuests(profile){
+  const focus = profile.focusAreas && profile.focusAreas.length ? profile.focusAreas : ['Fitness','Discipline','Learning','Career'];
+  const pick = (cat, type, i) => {
+    const pool = QUEST_BANK[cat] || QUEST_BANK.Discipline;
+    const q = pool[i % pool.length];
+    return {id:`${type}_${cat}_${i}`, type, title:q.title, desc:q.desc, xp:q.xp, difficulty:q.difficulty, category:cat};
+  };
+  const quests = [];
+  // 4 mandatory from top focus areas
+  for(let i=0;i<4;i++) quests.push(pick(focus[i%focus.length],'mandatory',i));
+  // 3 side
+  for(let i=0;i<3;i++) quests.push(pick(focus[(i+1)%focus.length],'side',i+4));
+  // 1 challenge
+  quests.push({id:'challenge_0',type:'challenge',title:'Discomfort Challenge',desc:`Spend ${Math.min(2, parseFloat(profile.availableTime)||2)} hours doing the task you avoid most. No distractions.`,xp:50,difficulty:'Hard',category:'Discipline'});
+  // 1 boss
+  const weakness = (profile.weaknesses||'procrastination').split(',')[0].trim();
+  quests.push({id:'boss_0',type:'boss',title:`BOSS: Defeat ${weakness}`,desc:`Your declared weakness is "${weakness}". Today you confront it directly. No excuses, no postponement. Full evidence required.`,xp:250,difficulty:'Elite',category:'Discipline'});
+  return quests;
+}
+
+function buildFallbackRoadmap(){
+  return [
+    {week:1,title:'Foundation Protocol',tasks:['Establish morning routine','Build daily quest habit','Identify and cut top time-wasters','Hit 5/7 daily completion days']},
+    {week:2,title:'Momentum Build',tasks:['Increase workout intensity','Add 1 new learning session daily','Optimize sleep to 7-8 hours','Target 5-day streak']},
+    {week:3,title:'Compound Gains',tasks:['Launch one career/income project','Level up weakest stat area','Expand network by 3 contacts','Reach 7-day streak']},
+    {week:4,title:'First Milestone Review',tasks:['Hit Level 3','Unlock 3 achievements','Complete weekly review','Plan Month 2 focus areas']}
+  ];
+}
+
+function buildFallbackAchievements(){
+  return [
+    {id:'a1',name:'First Blood',desc:'Complete your first quest',icon:'⚔️',unlocked:false},
+    {id:'a2',name:'7-Day Survivor',desc:'Maintain a 7-day streak',icon:'🔥',unlocked:false},
+    {id:'a3',name:'Fitness Initiate',desc:'Complete 10 fitness quests',icon:'💪',unlocked:false},
+    {id:'a4',name:'Deep Work Apprentice',desc:'Complete 5 career/learning quests',icon:'🧠',unlocked:false},
+    {id:'a5',name:'Income Generator',desc:'Complete your first wealth quest',icon:'💰',unlocked:false},
+    {id:'a6',name:'Iron Will',desc:'Earn 500 total XP',icon:'🛡️',unlocked:false},
+    {id:'a7',name:'Social Node',desc:'Complete 5 social quests',icon:'🤝',unlocked:false},
+    {id:'a8',name:'Consistency Master',desc:'Reach a 30-day streak',icon:'⚡',unlocked:false},
+    {id:'a9',name:'Discipline Warrior',desc:'Never miss 2 days in a row for 14 days',icon:'🗡️',unlocked:false},
+    {id:'a10',name:'Boss Slayer',desc:'Complete your first boss battle',icon:'👑',unlocked:false}
+  ];
+}
+
+// ════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════
+let playerData = {};
+let gameState = {
+  name:'',level:1,xp:0,totalXP:0,statPoints:0,
+  streak:0,longestStreak:0,penaltyCount:0,
+  stats:{Strength:10,Endurance:10,Intelligence:10,Discipline:10,Focus:10,
+         Communication:10,Confidence:10,Wealth:10,Health:10,Productivity:10},
+  quests:[],roadmap:[],achievements:[],
+  completedToday:[],lastReset:null,dailyStatAwarded:false,
+  streakAwardedToday:false, // NEW: track if streak already updated today
+  questCounters:{fitness:0,deep:0,social:0},
+  tempPenalties:{},
+  daysCompleted:0
+};
+
+// ════════════════════════════════════════════════════════
+// SCAN STEPS
+// ════════════════════════════════════════════════════════
+const scanSteps = [
+  {id:'name',q:"What's your name?",hint:"Your player name in the system.",type:'text',placeholder:'Enter your name'},
+  {id:'age',q:"How old are you?",hint:"Age affects recommended training protocols.",type:'number',placeholder:'e.g. 24',min:12,max:80},
+  {id:'height',q:"Your height?",hint:"Used for fitness calibration.",type:'text',placeholder:'e.g. 175cm or 5ft 9in'},
+  {id:'weight',q:"Your current weight?",hint:"Starting body metric.",type:'text',placeholder:'e.g. 72kg or 160lbs'},
+  {id:'fitnessLevel',q:"Current fitness level?",hint:"Be honest — no one is watching.",type:'chips',options:['Sedentary','Lightly Active','Moderately Active','Very Active','Athlete']},
+  {id:'medicalLimitations',q:"Any medical limitations or injuries?",hint:"We will exclude contraindicated movements.",type:'text',placeholder:'e.g. bad knees, lower back pain, none'},
+  {id:'education',q:"Highest education level?",hint:"Shapes the depth of learning quests.",type:'chips',options:['High School','Some College','Bachelor\'s','Master\'s','PhD','Self-Taught','Other']},
+  {id:'skills',q:"What are your top 3 current skills?",hint:"Things you are already decent at.",type:'textarea',placeholder:'e.g. Python, copywriting, video editing'},
+  {id:'career',q:"Current career or field?",hint:"Personalizes career-track quests.",type:'text',placeholder:'e.g. Software Engineer, Student, Freelancer'},
+  {id:'income',q:"Monthly income range?",hint:"Calibrates wealth-building quests.",type:'chips',options:['$0','$1–$500','$500–$1500','$1500–$3000','$3000–$5000','$5000–$10000','$10000+']},
+  {id:'sleepHours',q:"Average sleep hours per night?",hint:"Slide to your realistic average.",type:'range',min:3,max:12,step:0.5,def:7,unit:'hrs'},
+  {id:'dailyRoutine',q:"Describe your typical daily routine:",hint:"Wake time, work/study hours, free windows.",type:'textarea',placeholder:'e.g. Wake 7am, office 9-6pm, free 7-10pm'},
+  {id:'currentHabits',q:"List your current daily habits (good and bad):",hint:"Brutal honesty only.",type:'textarea',placeholder:'e.g. morning coffee ✓, 2h doom-scrolling ✗, gym 3x/wk ✓'},
+  {id:'bigGoals',q:"What are your biggest goals in the next 12 months?",hint:"Be specific — vague goals get vague results.",type:'textarea',placeholder:'e.g. Lose 15kg, get promoted, launch side business'},
+  {id:'weaknesses',q:"Your biggest personal weaknesses right now?",hint:"No self-censoring. This powers your boss battles.",type:'textarea',placeholder:'e.g. procrastination, poor diet, no consistency'},
+  {id:'focusAreas',q:"Which areas do you want to prioritize MOST?",hint:"Pick up to 4.",type:'chips',options:['Fitness','Health','Learning','Career','Wealth','Discipline','Social','Mindset','Productivity'],multi:true,max:4},
+  {id:'availableTime',q:"How many hours per day can you realistically invest?",hint:"Be honest — overcommitting kills streaks.",type:'range',min:0.5,max:8,step:0.5,def:2,unit:'hrs'},
+  {id:'resources',q:"What resources do you have access to?",hint:"Pick all that apply.",type:'chips',options:['Gym Access','Home Weights','Running Space','Library','Laptop/PC','Smartphone','Mentor','None'],multi:true}
+];
+
+let currentStep = 0;
+const scanAnswers = {};
+
+function buildScanSteps(){
+  const panel = document.getElementById('scanPanel');
+  panel.innerHTML = scanSteps.map((s,i)=>`
+  <div class="step ${i===0?'active':''}" id="step_${i}">
+    <div class="step-num">STEP ${i+1} OF ${scanSteps.length}</div>
+    <div class="step-q">${s.q}</div>
+    <div class="step-hint">${s.hint}</div>
+    ${buildInput(s)}
+    <div class="step-nav">
+      ${i>0?'<button class="btn-nav" onclick="prevStep()">← BACK</button>':''}
+      <button class="btn-nav primary" onclick="nextStep()">${i===scanSteps.length-1?'INITIALIZE ▶':'NEXT ▶'}</button>
+    </div>
+  </div>`).join('');
+}
+
+function buildInput(s){
+  if(s.type==='text') return `<input class="form-input" id="inp_${s.id}" placeholder="${s.placeholder||''}">`;
+  if(s.type==='number') return `<input class="form-input" type="number" id="inp_${s.id}" placeholder="${s.placeholder||''}" min="${s.min||0}" max="${s.max||999}">`;
+  if(s.type==='textarea') return `<textarea class="form-textarea" id="inp_${s.id}" placeholder="${s.placeholder||''}"></textarea>`;
+  if(s.type==='range') return `
+    <div class="range-wrap">
+      <input type="range" id="inp_${s.id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.def}"
+        oninput="document.getElementById('rv_${s.id}').textContent=this.value+'${s.unit||''}'">
+      <div class="range-val" id="rv_${s.id}">${s.def}${s.unit||''}</div>
+    </div>`;
+  if(s.type==='chips') return `
+    <div class="option-grid" id="chips_${s.id}">
+      ${s.options.map(o=>`<div class="option-chip" onclick="selectChip(this,'${s.id}',${!!s.multi},${s.max||99})">${o}</div>`).join('')}
+    </div>`;
+  return '';
+}
+
+function selectChip(el,id,multi,max){
+  if(!multi){
+    document.querySelectorAll(`#chips_${id} .option-chip`).forEach(c=>c.classList.remove('selected'));
+    el.classList.add('selected');
+  } else {
+    const sel = document.querySelectorAll(`#chips_${id} .option-chip.selected`);
+    if(!el.classList.contains('selected') && sel.length>=max){showToast(`Max ${max} selections`);return;}
+    el.classList.toggle('selected');
+  }
+}
+
+function getStepValue(s){
+  if(s.type==='chips'){
+    const sel=[...document.querySelectorAll(`#chips_${s.id} .option-chip.selected`)].map(c=>c.textContent);
+    return s.multi ? (sel.length?sel:[]) : (sel[0]||'');
+  }
+  const el=document.getElementById(`inp_${s.id}`);
+  return el ? el.value.trim() : '';
+}
+
+function nextStep(){
+  const s=scanSteps[currentStep];
+  const val=getStepValue(s);
+  const empty = Array.isArray(val) ? val.length===0 : !val;
+  if(empty){showToast('⚠ Please complete this field');return;}
+  scanAnswers[s.id]=val;
+  if(currentStep===scanSteps.length-1){startProcessing();return;}
+  document.getElementById(`step_${currentStep}`).classList.remove('active');
+  currentStep++;
+  document.getElementById(`step_${currentStep}`).classList.add('active');
+  document.getElementById('scanProgress').style.width=((currentStep+1)/scanSteps.length*100)+'%';
+  document.querySelector('.scan-container').scrollTop=0;
+}
+
+function prevStep(){
+  document.getElementById(`step_${currentStep}`).classList.remove('active');
+  currentStep--;
+  document.getElementById(`step_${currentStep}`).classList.add('active');
+  document.getElementById('scanProgress').style.width=((currentStep+1)/scanSteps.length*100)+'%';
+}
+
+// ════════════════════════════════════════════════════════
+// PROCESSING
+// ════════════════════════════════════════════════════════
+const logMsgs=[
+  '> Scanning biometric profile...',
+  '> Analyzing career trajectory...',
+  '> Mapping weakness nodes...',
+  '> Calculating stat baseline...',
+  '> Generating quest architecture...',
+  '> Calibrating difficulty engine...',
+  '> Constructing 30-day roadmap...',
+  '> Initializing achievement tree...',
+  '> Generating boss battle...',
+  '> System online. Welcome, Ascendant.'
+];
+
+async function startProcessing(){
+  playerData = Object.assign({}, scanAnswers);
+  showScreen('processing');
+  const log = document.getElementById('procLog');
+  log.innerHTML = '';
+  for(let i=0;i<logMsgs.length;i++){
+    await delay(380);
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    line.textContent = logMsgs[i];
+    log.appendChild(line);
+    log.scrollTop = log.scrollHeight;
+  }
+  await delay(300);
+  await generateWithAI();
+}
+
+async function generateWithAI(){
+  const prompt = buildAIPrompt();
+  let parsed = null;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type': 'application/json',
+  'x-api-key': 'apikey_01Rj2N8SVvo6BePZj99NhmiT', // EXTREMELY DANGEROUS IN HTML
+  'anthropic-version': '2023-06-01',
+  'dangerously-allow-browser': 'true' // Some APIs require this flag for browser calls,
+      },
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:'You are Ascension System AI. Respond ONLY with valid JSON, no markdown fences, no preamble.',
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content.map(c=>c.text||'').join('').replace(/```json|```/g,'').trim();
+    parsed = JSON.parse(text);
+  } catch(e) {
+    console.warn('AI unavailable (CORS/network), using local quest bank.', e.message);
+    parsed = null;
+  }
+  initGameState(parsed);
+}
+
+function buildAIPrompt(){
+  return `Player profile:
+Name: ${playerData.name}, Age: ${playerData.age}, Fitness: ${playerData.fitnessLevel}
+Career: ${playerData.career}, Income: ${playerData.income}
+Goals: ${playerData.bigGoals}
+Weaknesses: ${playerData.weaknesses}
+Focus areas: ${Array.isArray(playerData.focusAreas)?playerData.focusAreas.join(', '):playerData.focusAreas}
+Available time: ${playerData.availableTime} hrs/day
+Resources: ${Array.isArray(playerData.resources)?playerData.resources.join(', '):playerData.resources}
+
+Return this exact JSON (no markdown):
+{
+  "initialStats":{"Strength":<8-13>,"Endurance":<8-13>,"Intelligence":<8-13>,"Discipline":<8-13>,"Focus":<8-13>,"Communication":<8-13>,"Confidence":<8-13>,"Wealth":<8-13>,"Health":<8-13>,"Productivity":<8-13>},
+  "quests":[
+    {"id":"m1","type":"mandatory","title":"...","desc":"...","xp":25,"difficulty":"Medium","category":"Fitness"},
+    {"id":"m2","type":"mandatory","title":"...","desc":"...","xp":25,"difficulty":"Medium","category":"Learning"},
+    {"id":"m3","type":"mandatory","title":"...","desc":"...","xp":10,"difficulty":"Easy","category":"Discipline"},
+    {"id":"m4","type":"mandatory","title":"...","desc":"...","xp":10,"difficulty":"Easy","category":"Health"},
+    {"id":"s1","type":"side","title":"...","desc":"...","xp":10,"difficulty":"Easy","category":"Social"},
+    {"id":"s2","type":"side","title":"...","desc":"...","xp":10,"difficulty":"Easy","category":"Wealth"},
+    {"id":"s3","type":"side","title":"...","desc":"...","xp":10,"difficulty":"Easy","category":"Mindset"},
+    {"id":"c1","type":"challenge","title":"...","desc":"...","xp":50,"difficulty":"Hard","category":"Discipline"},
+    {"id":"b1","type":"boss","title":"BOSS: ...","desc":"...","xp":250,"difficulty":"Elite","category":"Discipline"}
+  ],
+  "roadmap":[
+    {"week":1,"title":"...","tasks":["...","...","...","..."]},
+    {"week":2,"title":"...","tasks":["...","...","...","..."]},
+    {"week":3,"title":"...","tasks":["...","...","...","..."]},
+    {"week":4,"title":"...","tasks":["...","...","...","..."]}
+  ]
+}
+Make ALL quests specific to this player's goals and weaknesses. Roadmap tasks must be concrete actions.`;
+}
+
+// ════════════════════════════════════════════════════════
+// INIT GAME STATE
+// ════════════════════════════════════════════════════════
+function initGameState(data){
+  gameState.name = playerData.name || 'Ascendant';
+  if(data && data.initialStats){
+    gameState.stats = data.initialStats;
+  } else {
+    // calibrate stats from profile
+    const fit = ['Very Active','Athlete'].includes(playerData.fitnessLevel);
+    const edu = ['Master\'s','PhD'].includes(playerData.education);
+    gameState.stats = {
+      Strength: fit?12:9, Endurance: fit?12:9, Intelligence: edu?12:10,
+      Discipline:9, Focus:9, Communication:10, Confidence:9,
+      Wealth: ['$3000–$5000','$5000–$10000','$10000+'].includes(playerData.income)?11:9,
+      Health: fit?12:9, Productivity:9
+    };
+  }
+  gameState.quests = (data && data.quests) ? data.quests : buildFallbackQuests(playerData);
+  gameState.roadmap = (data && data.roadmap) ? data.roadmap : buildFallbackRoadmap();
+  gameState.achievements = buildFallbackAchievements();
+  gameState.completedToday = [];
+  gameState.dailyStatAwarded = false;
+  gameState.streakAwardedToday = false; // reset flag
+  gameState.lastReset = todayStr();
+  gameState.streak = 0;
+  gameState.statPoints = 0;
+  gameState.xp = 0;
+  gameState.totalXP = 0;
+  gameState.level = 1;
+  gameState.penaltyCount = 0;
+  saveState();
+  buildDashboard();
+  showScreen('dashboard');
+}
+
+// ════════════════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════════════════
+function buildDashboard(){
+  updateStatusWindow();
+  renderQuests();
+  renderRoadmap();
+  renderAchievements();
+  updateDailyBar();
+  checkAllocArea();
+  startCountdownTimer();
+}
+
+// ════════════════════════════════════════════════════════
+// STATUS WINDOW  (FIXED XP & LEVEL MATH)
+// ════════════════════════════════════════════════════════
+function xpForLevel(lvl){ return lvl * 100; } // XP needed to go FROM lvl TO lvl+1
+
+function computeLevel(totalXP){
+  let lvl = 1, spent = 0;
+  while(spent + xpForLevel(lvl) <= totalXP){ spent += xpForLevel(lvl); lvl++; }
+  const xpInLevel = totalXP - spent;
+  const xpNeeded = xpForLevel(lvl);
+  return { level: lvl, xpInLevel, xpNeeded };
+}
+
+function updateStatusWindow(){
+  const { level, xpInLevel, xpNeeded } = computeLevel(gameState.totalXP);
+  gameState.level = level;
+
+  document.getElementById('swName').textContent = gameState.name.toUpperCase();
+  document.getElementById('swRank').textContent = getRank(level);
+  document.getElementById('swLevel').textContent = `LEVEL ${level}  ·  ${gameState.totalXP} XP TOTAL`;
+  document.getElementById('xpFrac').textContent = `${xpInLevel} / ${xpNeeded}`;
+  document.getElementById('xpBar').style.width = Math.min(100, xpInLevel/xpNeeded*100) + '%';
+  document.getElementById('spVal').textContent = gameState.statPoints;
+  document.getElementById('streakVal').textContent = gameState.streak;
+  document.getElementById('penaltyVal').textContent = gameState.penaltyCount;
+
+  const COLORS=['#ff6b6b','#ffd700','#00d4aa','#6c63ff','#ff6b6b','#ffa502','#a78bfa','#2ed573','#00d4aa','#ff9f43'];
+  const keys = Object.keys(gameState.stats);
+  document.getElementById('statsGrid').innerHTML = keys.map((k,i)=>`
+    <div class="stat-row">
+      <div class="stat-name">${k.substring(0,8)}</div>
+      <div class="stat-bar-wrap">
+        <div class="stat-bar-fill" style="width:${Math.min(100,gameState.stats[k])}%;background:${COLORS[i%COLORS.length]};"></div>
+      </div>
+      <div class="stat-val">${gameState.stats[k]}</div>
+    </div>`).join('');
+
+  // populate alloc select
+  const sel = document.getElementById('allocStat');
+  sel.innerHTML = keys.map(k=>`<option value="${k}">${k}: ${gameState.stats[k]}</option>`).join('');
+}
+
+function getRank(lvl){
+  if(lvl<3) return 'E RANK';
+  if(lvl<6) return 'D RANK';
+  if(lvl<10) return 'C RANK';
+  if(lvl<15) return 'B RANK';
+  if(lvl<20) return 'A RANK';
+  if(lvl<30) return 'S RANK';
+  if(lvl<45) return 'SS RANK';
+  if(lvl<60) return 'SSS RANK';
+  return 'ASCENDANT';
+}
+
+function checkAllocArea(){
+  const hasPoints = gameState.statPoints > 0;
+  document.getElementById('allocArea').style.display = hasPoints ? 'block' : 'none';
+  document.getElementById('noAllocMsg').style.display = hasPoints ? 'none' : 'block';
+}
+
+function allocateStat(){
+  if(gameState.statPoints < 1){ showToast('No stat points available'); return; }
+  const stat = document.getElementById('allocStat').value;
+  gameState.stats[stat]++;
+  gameState.statPoints--;
+  saveState();
+  updateStatusWindow();
+  checkAllocArea();
+  showToast(`⬆ ${stat} increased to ${gameState.stats[stat]}!`);
+}
+
+// ════════════════════════════════════════════════════════
+// DAILY TRACKER + COUNTDOWN TIMER
+// ════════════════════════════════════════════════════════
+function updateDailyBar(){
+  const mandatory = gameState.quests.filter(q=>q.type==='mandatory');
+  const done = mandatory.filter(q=>gameState.completedToday.includes(q.id)).length;
+  const pct = mandatory.length ? done/mandatory.length*100 : 0;
+  document.getElementById('dailyFill').style.width = pct + '%';
+  document.getElementById('dailyCount').textContent = `${done}/${mandatory.length} mandatory`;
+}
+
+let timerInterval = null;
+function startCountdownTimer(){
+  if(timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    const now = new Date();
+    const midnight = new Date(); midnight.setHours(23,59,59,0);
+    const diff = midnight - now;
+    if(diff<=0){ clearInterval(timerInterval); doDailyReset(); return; }
+    const h = Math.floor(diff/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    const box = document.getElementById('timerBox');
+    if(box) box.textContent = `⏳ ${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} left`;
+  }, 1000);
+}
+
+// ════════════════════════════════════════════════════════
+// QUESTS
+// ════════════════════════════════════════════════════════
+function renderQuests(){
+  const mandatory = gameState.quests.filter(q=>q.type==='mandatory');
+  const side = gameState.quests.filter(q=>q.type==='side');
+  const boss = gameState.quests.filter(q=>q.type==='boss'||q.type==='challenge');
+  document.getElementById('mandatoryList').innerHTML = mandatory.map(questCard).join('') || emptyMsg();
+  document.getElementById('sideList').innerHTML = side.map(questCard).join('') || emptyMsg();
+  document.getElementById('bossList').innerHTML = boss.map(questCard).join('') || emptyMsg();
+}
+
+function emptyMsg(){ return '<div style="color:var(--text3);font-size:12px;padding:8px;font-family:\'Share Tech Mono\',monospace;">No quests — generate new ones above.</div>'; }
+
+function questCard(q){
+  const done = gameState.completedToday.includes(q.id);
+  const badges = {mandatory:'badge-mandatory MANDATORY',side:'badge-side SIDE',challenge:'badge-challenge CHALLENGE',boss:'badge-boss BOSS BATTLE'};
+  return `
+  <div class="quest-card ${q.type} ${done?'done':''}" id="qcard_${q.id}">
+    <div class="quest-check">${done?'✓':''}</div>
+    <div class="quest-body">
+      <span class="quest-type-badge ${badges[q.type]||'badge-side'}">${(q.type||'side').toUpperCase()}</span>
+      <div class="quest-title">${q.title}</div>
+      <div class="quest-desc">${q.desc}</div>
+      <div class="quest-meta">
+        <span class="xp-pill">+${q.xp} XP</span>
+        <span class="diff-pill">${q.difficulty||'Medium'}</span>
+        <span class="diff-pill" style="color:var(--accent3);">${q.category||''}</span>
+      </div>
+      ${done?'<div style="font-size:11px;color:var(--green);margin-top:8px;font-family:\'Share Tech Mono\',monospace;">✓ COMPLETED — Evidence accepted</div>':''}
+    </div>
+    ${!done?`<div class="quest-actions"><button class="quest-complete-btn" onclick="openEvidence('${q.id}')">COMPLETE</button></div>`:''}
+  </div>
+  <div class="evidence-form" id="ev_${q.id}">
+    <div style="font-size:13px;color:var(--text2);margin-bottom:8px;font-weight:600;">📋 Evidence required:</div>
+    <textarea class="form-textarea" id="evtext_${q.id}" placeholder="Describe exactly what you did — duration, reps, results, screenshots..." style="min-height:70px;margin-bottom:8px;"></textarea>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-nav primary" onclick="submitEvidence('${q.id}',${q.xp},'${q.type}','${q.category||''}')">SUBMIT</button>
+      <button class="btn-nav" onclick="closeEvidence('${q.id}')">CANCEL</button>
+    </div>
+  </div>`;
+}
+
+function openEvidence(id){
+  // close any other open forms
+  document.querySelectorAll('.evidence-form.open').forEach(f=>{ if(f.id!==`ev_${id}`) f.classList.remove('open'); });
+  document.getElementById(`ev_${id}`).classList.toggle('open');
+}
+function closeEvidence(id){ document.getElementById(`ev_${id}`).classList.remove('open'); }
+
+function submitEvidence(id, xp, type, category){
+  const txt = (document.getElementById(`evtext_${id}`).value||'').trim();
+  if(!txt){ showToast('⚠ Evidence required — describe what you did.'); return; }
+  if(txt.split(/\s+/).length < 4){ showToast('⚠ Too vague. Add more detail.'); return; }
+
+  gameState.completedToday.push(id);
+  closeEvidence(id);
+
+  // Award XP
+  gameState.xp += xp;
+  gameState.totalXP += xp;
+  showToast(`+${xp} XP earned!`);
+
+  // Check level up
+  checkLevelUp();
+
+  // Track counters for achievements
+  if(category==='Fitness') gameState.questCounters.fitness = (gameState.questCounters.fitness||0)+1;
+  if(category==='Career'||category==='Learning') gameState.questCounters.deep = (gameState.questCounters.deep||0)+1;
+  if(category==='Social') gameState.questCounters.social = (gameState.questCounters.social||0)+1;
+
+  // Check if ALL mandatory quests done
+  const mandatory = gameState.quests.filter(q=>q.type==='mandatory');
+  const allMandatoryDone = mandatory.length > 0 && mandatory.every(q=>gameState.completedToday.includes(q.id));
+  
+  if(allMandatoryDone){
+    // AWARD STAT POINT
+    if(!gameState.dailyStatAwarded){
+        gameState.statPoints++;
+        gameState.dailyStatAwarded = true;
+        setTimeout(()=>showToast('🏆 All mandatory quests done! +1 Stat Point earned!'), 600);
+    }
+    // INCREASE STREAK IMMEDIATELY (Feature Update)
+    if(!gameState.streakAwardedToday){
+        gameState.streak++;
+        gameState.streakAwardedToday = true;
+        gameState.longestStreak = Math.max(gameState.longestStreak, gameState.streak);
+        gameState.daysCompleted = (gameState.daysCompleted||0)+1;
+        setTimeout(()=>showToast(`🔥 Streak increased! Current: ${gameState.streak}`), 1000);
+    }
+  }
+
+  // Check boss completion
+  if(type==='boss') checkAchievements('boss_done','');
+
+  checkAchievements(type, category);
+  saveState();
+  renderQuests();
+  updateStatusWindow();
+  updateDailyBar();
+  checkAllocArea();
+}
+
+// ════════════════════════════════════════════════════════
+// LEVEL UP  (FIXED — uses totalXP)
+// ════════════════════════════════════════════════════════
+function checkLevelUp(){
+  const { level } = computeLevel(gameState.totalXP);
+  if(level > gameState.level){
+    gameState.level = level;
+    document.getElementById('levelUpText').textContent = `You have reached Level ${level}! Harder quests are now available. Allocate your new stat point.`;
+    document.getElementById('levelUpModal').classList.add('active');
+  }
+}
+
+// ════════════════════════════════════════════════════════
+// ACHIEVEMENTS
+// ════════════════════════════════════════════════════════
+function checkAchievements(type, category){
+  if(gameState.completedToday.length >= 1) unlockAchievement('a1');
+  if(gameState.streak >= 7) unlockAchievement('a2');
+  if((gameState.questCounters.fitness||0) >= 10) unlockAchievement('a3');
+  if((gameState.questCounters.deep||0) >= 5) unlockAchievement('a4');
+  if(category==='Wealth') unlockAchievement('a5');
+  if(gameState.totalXP >= 500) unlockAchievement('a6');
+  if((gameState.questCounters.social||0) >= 5) unlockAchievement('a7');
+  if(gameState.streak >= 30) unlockAchievement('a8');
+  if(type==='boss_done') unlockAchievement('a10');
+}
+
+function unlockAchievement(id){
+  const a = gameState.achievements.find(x=>x.id===id);
+  if(a && !a.unlocked){
+    a.unlocked = true;
+    setTimeout(()=>showToast(`🏅 Achievement Unlocked: ${a.name}!`), 800);
+    renderAchievements();
+  }
+}
+
+// ════════════════════════════════════════════════════════
+// DAILY RESET (FIXED streak/penalty logic)
+// ════════════════════════════════════════════════════════
+function doDailyReset(){
+  const mandatory = gameState.quests.filter(q=>q.type==='mandatory');
+  const allDone = mandatory.length>0 && mandatory.every(q=>gameState.completedToday.includes(q.id));
+
+  // If mandatory were not finished before reset, penalty & streak reset
+  if(!allDone && mandatory.length > 0){
+    gameState.streak = 0;
+    gameState.penaltyCount++;
+
+    const pb = document.getElementById('penaltyBanner');
+    if(pb){
+        pb.classList.add('show');
+        pb.textContent = `⚠ PENALTY #${gameState.penaltyCount}: Streak reset. You failed to complete mandatory quests yesterday.`;
+    }
+
+    if(gameState.penaltyCount >= 2){
+      gameState.stats.Discipline = Math.max(1, gameState.stats.Discipline-1);
+      gameState.stats.Focus = Math.max(1, gameState.stats.Focus-1);
+      setTimeout(()=>showToast('🔴 Penalty: Discipline & Focus -1 for repeated failure'), 500);
+    }
+    if(gameState.penaltyCount >= 3){
+      showToast('🔴 Severe penalty: Extra quest added today!');
+      const extra = buildFallbackQuests(playerData).find(q=>q.type==='challenge');
+      if(extra){ extra.id='penalty_extra_'+Date.now(); gameState.quests.push(extra); }
+    }
+  }
+
+  // Reset daily flags for the new day
+  gameState.completedToday = [];
+  gameState.dailyStatAwarded = false;
+  gameState.streakAwardedToday = false; // RESET streak flag for new day
+  gameState.lastReset = todayStr();
+  saveState();
+  buildDashboard();
+}
+
+// Check on load if a new day has started
+function checkDailyReset(){
+  if(!gameState.lastReset) return;
+  if(gameState.lastReset !== todayStr()){
+    doDailyReset();
+  }
+}
+
+// ════════════════════════════════════════════════════════
+// REGENERATE QUESTS
+// ════════════════════════════════════════════════════════
+async function regenerateQuests(){
+  const btn = document.getElementById('regenBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin-sm"></span>GENERATING...';
+
+  const prompt = `Player level ${gameState.level}, focus: ${Array.isArray(playerData.focusAreas)?playerData.focusAreas.join(','):playerData.focusAreas||'Fitness,Discipline'}, weaknesses: ${playerData.weaknesses||''}, time: ${playerData.availableTime||2}hrs/day.
+Generate 9 fresh quests harder than before. Return ONLY a JSON array:
+[{"id":"x","type":"mandatory|side|challenge|boss","title":"...","desc":"...","xp":25,"difficulty":"Easy|Medium|Hard|Elite","category":"..."}]
+4 mandatory, 3 side, 1 challenge, 1 boss. All specific to this player. No markdown.`;
+
+  let newQuests = null;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:'Respond with valid JSON array only. No preamble.',
+        messages:[{role:'user',content:prompt}]})
+    });
+    const data = await res.json();
+    const text = data.content.map(c=>c.text||'').join('').replace(/```json|```/g,'').trim();
+    newQuests = JSON.parse(text);
+  } catch(e) {
+    console.warn('AI unavailable, using local bank');
+    newQuests = buildFallbackQuests(playerData);
+  }
+
+  gameState.quests = newQuests;
+  gameState.completedToday = [];
+  gameState.dailyStatAwarded = false;
+  gameState.streakAwardedToday = false; // reset when quests are regenerated
+  saveState();
+  renderQuests();
+  updateDailyBar();
+  showToast('✦ New quests generated!');
+  btn.disabled = false;
+  btn.innerHTML = '✦ NEW QUESTS';
+}
+
+// ════════════════════════════════════════════════════════
+// ROADMAP & ACHIEVEMENTS
+// ════════════════════════════════════════════════════════
+function renderRoadmap(){
+  document.getElementById('roadmapContent').innerHTML = (gameState.roadmap||[]).map(w=>`
+    <div class="week-block">
+      <div class="week-label">WEEK ${w.week}</div>
+      <div class="week-content">
+        <div class="week-title">${w.title}</div>
+        <div class="week-tasks">${(w.tasks||[]).map(t=>`<div class="week-task">${t}</div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderAchievements(){
+  document.getElementById('achieveGrid').innerHTML = (gameState.achievements||[]).map(a=>`
+    <div class="achieve-card ${a.unlocked?'unlocked':'achieve-locked'}">
+      <div class="achieve-icon">${a.icon}</div>
+      <div class="achieve-name">${a.name}</div>
+      <div class="achieve-desc">${a.desc}</div>
+      ${a.unlocked?'<div style="font-size:10px;color:var(--green);margin-top:6px;font-family:\'Share Tech Mono\',monospace;">✓ UNLOCKED</div>':''}
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// TABS / SCREENS / UTILS
+// ════════════════════════════════════════════════════════
+function switchTab(name){
+  const names = ['quests','roadmap','achievements','review'];
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active', names[i]===name));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.toggle('active', c.id===`tab-${name}`));
+  if(name==='review') buildReview();
+}
+
+function buildReview(){
+  const days = gameState.daysCompleted||0;
+  const body = document.getElementById('reviewBody');
+  if(days < 7){ body.innerHTML='<div style="text-align:center;padding:30px 0;color:var(--text3);font-family:\'Share Tech Mono\',monospace;">Complete 7 days to unlock your first review.</div>'; return; }
+  const rate = Math.round((gameState.daysCompleted / Math.max(1, (gameState.streak+gameState.penaltyCount)))*100);
+  body.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+      <div class="meta-chip"><div class="v">${gameState.totalXP}</div><div class="l">Total XP</div></div>
+      <div class="meta-chip"><div class="v">${gameState.level}</div><div class="l">Current Level</div></div>
+      <div class="meta-chip"><div class="v">${gameState.streak}</div><div class="l">Current Streak</div></div>
+      <div class="meta-chip"><div class="v">${gameState.penaltyCount}</div><div class="l">Total Penalties</div></div>
+    </div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text2);line-height:2;">
+      <div>> Days Completed: ${gameState.daysCompleted}</div>
+      <div>> Completion Rate: ~${rate}%</div>
+      <div>> Achievements Unlocked: ${(gameState.achievements||[]).filter(a=>a.unlocked).length} / ${(gameState.achievements||[]).length}</div>
+      <div>> Longest Streak: ${gameState.longestStreak} days</div>
+      <div style="color:${rate>=70?'var(--green)':'var(--red)'}"> ${rate>=70?'> Status: ON TRACK ✓':'> Status: NEEDS IMPROVEMENT — increase consistency'}</div>
+    </div>`;
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startScan(){
+  buildScanSteps();
+  showScreen('scan');
+}
+
+function loadExisting(){
+  const saved = localStorage.getItem('ascensionState_v4');
+  if(saved){
+    try{
+      const s = JSON.parse(saved);
+      gameState = Object.assign(gameState, s);
+      playerData = s.playerData || {};
+      checkDailyReset();
+      buildDashboard();
+      showScreen('dashboard');
+    } catch(e){ showToast('No valid save found.'); }
+  } else { showToast('No save found — initialize new.'); }
+}
+
+function saveState(){
+  localStorage.setItem('ascensionState_v4', JSON.stringify({...gameState, playerData}));
+}
+
+function resetSystem(){
+  if(confirm('Reset ALL progress? This cannot be undone.')){
+    localStorage.removeItem('ascensionState_v4');
+    if(timerInterval) clearInterval(timerInterval);
+    location.reload();
+  }
+}
+
+function showToast(msg){
+  const old = document.querySelector('.toast'); if(old) old.remove();
+  const t = document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{ if(t.parentNode) t.remove(); }, 4200);
+}
+
+function toggleTheme(){
+  const html = document.documentElement;
+  const curr = html.getAttribute('data-theme');
+  html.setAttribute('data-theme', curr==='dark'?'light':'dark');
+  document.getElementById('themeBtn').textContent = curr==='dark'?'🌙':'☀';
+}
+
+function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function todayStr(){ return new Date().toDateString(); }
+
+// ── On load: check if save exists and do daily reset if needed ──
+(function(){
+  const saved = localStorage.getItem('ascensionState_v4');
+  if(saved){
+    try{
+      const s = JSON.parse(saved);
+      if(s.lastReset && s.lastReset !== todayStr()){
+        // perform reset inside saved data before loading
+        const mandatory = (s.quests||[]).filter(q=>q.type==='mandatory');
+        const allDone = mandatory.length>0 && mandatory.every(q=>(s.completedToday||[]).includes(q.id));
+        
+        // If they hadn't finished mandatory quests before the day turned: streak reset
+        if(!allDone && mandatory.length > 0){
+          s.streak = 0;
+          s.penaltyCount = (s.penaltyCount||0)+1;
+          if(s.penaltyCount>=2){
+            s.stats.Discipline = Math.max(1,(s.stats.Discipline||10)-1);
+            s.stats.Focus = Math.max(1,(s.stats.Focus||10)-1);
+          }
+        }
+        
+        s.completedToday = [];
+        s.dailyStatAwarded = false;
+        s.streakAwardedToday = false; // Reset streak flag for the new day
+        s.lastReset = todayStr();
+        localStorage.setItem('ascensionState_v4', JSON.stringify(s));
+      }
+    } catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
